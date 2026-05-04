@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>融媒体中心 · 毕业季人格测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #6C63FF; /* 毕业主题紫色 */
+            --secondary-color: #4ECDC4; /* 清新青色 */
+            --accent-color: #FF8A65; /* 活力橙色 */
+            --light-color: #F9F7F7; /* 浅色背景 */
+            --text-color: #333333; /* 主文字颜色 */
+            --text-light: #777777; /* 浅文字颜色 */
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 138, 101, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .decoration {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cap, .scroll, .flower {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .cap {
+            background-color: var(--primary-color);
+        }
+
+        .flower {
+            background-color: var(--accent-color);
+        }
+
+        .test-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .intro-section, .result-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            display: none;
+        }
+
+        .intro-section.active, .result-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--primary-color), #7c75ff);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--secondary-color), #5fd8d0);
+            box-shadow: 0 4px 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-accent {
+            background: linear-gradient(90deg, var(--accent-color), #ff9a7a);
+            box-shadow: 0 4px 10px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 6px 15px rgba(255, 138, 101, 0.4);
+        }
+
+        .question-title {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 20px;
+            border: 2px solid #eaeaea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--secondary-color);
+            background-color: rgba(78, 205, 196, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(108, 99, 255, 0.08);
+            box-shadow: 0 4px 8px rgba(108, 99, 255, 0.1);
+        }
+
+        .option-letter {
+            background-color: #f0f0f0;
+            color: var(--text-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 1rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .progress-container {
+            margin: 25px 0 15px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .result-content {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .result-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .result-details {
+            text-align: left;
+            background-color: #f9f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .result-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-item strong {
+            color: var(--primary-color);
+        }
+
+        .role-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.2);
+        }
+
+        .role-a .role-image {
+            background: linear-gradient(135deg, #6C63FF, #9B93FF);
+        }
+
+        .role-b .role-image {
+            background: linear-gradient(135deg, #4ECDC4, #7DE2DA);
+        }
+
+        .role-c .role-image {
+            background: linear-gradient(135deg, #FF8A65, #FFAB91);
+        }
+
+        .role-d .role-image {
+            background: linear-gradient(135deg, #FFB74D, #FFCC80);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-wechat {
+            background-color: #09BB07;
+        }
+
+        .share-qq {
+            background-color: #12B7F5;
+        }
+
+        .share-weibo {
+            background-color: #E6162D;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>融媒体中心 · 毕业季人格测试</h1>
+            <p class="subtitle">测一测你在融媒体宇宙中的专属角色，为青春留下特别的记忆</p>
+            <div class="decoration">
+                <div class="cap"><i class="fas fa-graduation-cap"></i></div>
+                <div class="scroll"><i class="fas fa-scroll"></i></div>
+                <div class="flower"><i class="fas fa-leaf"></i></div>
+            </div>
+        </header>
+
+        <div class="test-container">
+            <!-- 介绍页面 -->
+            <section class="intro-section active">
+                <h2>欢迎来到融媒体人格测试</h2>
+                <p class="description">
+                    在融媒体的日子里，你是运筹帷幄的"总导演"，还是精益求精的"细节控"？是灵感迸发的"创意王"，还是使命必达的"执行侠"？
+                </p>
+                <p class="description">
+                    毕业季来临，让我们一起回顾在融媒体中心的点点滴滴，通过10道情景测试题，发现你在团队中的独特角色，为这段珍贵时光留下特别纪念。
+                </p>
+                <p class="description">
+                    测试只需3-5分钟，完成后你将获得专属的"融媒体人格"角色，并了解自己在团队中的定位与价值。
+                </p>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn start-test-btn">
+                        <i class="fas fa-play-circle"></i> 开始测试
+                    </button>
+                </div>
+            </section>
+
+            <!-- 题目页面 -->
+            <section class="question-section">
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span>融媒体人格测试</span>
+                        <span class="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+
+                <div class="question-title">
+                    <div class="question-number">1</div>
+                    <div class="question-text">当部门需要一个爆款选题时，你第一个想到的是：</div>
+                </div>
+
+                <div class="options-container">
+                    <!-- 选项会通过JavaScript动态生成 -->
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                    <button class="btn next-btn">
+                        下一题 <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-accent submit-btn" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> 查看结果
+                    </button>
+                </div>
+            </section>
+
+            <!-- 结果页面 -->
+            <section class="result-section">
+                <div class="result-content">
+                    <div class="role-image">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h2 class="result-title" id="role-title">创意先锋 · 开拓者</h2>
+                    <p class="result-subtitle" id="role-subtitle">你是团队的灵感源泉和趋势感知器</p>
+
+                    <div class="result-details">
+                        <h3><i class="fas fa-info-circle"></i> 角色详情</h3>
+                        <div class="detail-item">
+                            <strong>角色画像：</strong>
+                            <span id="role-description">你是团队的灵感源泉和趋势感知器。永远在探索新边界，追求创新与独特性，渴望用作品表达深刻内涵或惊艳视觉。有时可能天马行空，需要"执行者"伙伴帮你落地。</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>团队定位：</strong>
+                            <span id="role-position">核心创意输出、选题破局、视觉/内容风格定义。</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>经典台词：</strong>
+                            <span id="role-quote">"我们试试这个全新的玩法吧！"</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>毕业寄语：</strong>
+                            <span id="role-message">愿你的创意永远如繁星闪烁，照亮前行的路。毕业不是结束，而是新征程的开始！</span>
+                        </div>
+                    </div>
+
+                    <div class="share-buttons">
+                        <div class="share-btn share-wechat" title="分享到微信">
+                            <i class="fab fa-weixin"></i>
+                        </div>
+                        <div class="share-btn share-qq" title="分享到QQ">
+                            <i class="fab fa-qq"></i>
+                        </div>
+                        <div class="share-btn share-weibo" title="分享到微博">
+                            <i class="fab fa-weibo"></i>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <button class="btn restart-btn">
+                            <i class="fas fa-redo"></i> 重新测试
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer">
+            <p>融媒体中心毕业季特别企划 | 愿此去前程似锦，再相逢依然如故</p>
+            <p>© 2026 融媒体中心 版权所有</p>
+        </div>
+    </div>
+
+    <script>
+        // 测试题目数据
+        const questions = [
+            {
+                question: "当部门需要一个爆款选题时，你第一个想到的是：",
+                options: [
+                    { text: "马上分析近期所有平台的数据，从热搜和热门话题里找灵感。", value: "A" },
+                    { text: "立刻召集小伙伴脑暴，你一言我一语，在聊天中碰撞火花。", value: "A" },
+                    { text: "自己安静地刷刷小众论坛、看看艺术展，从意想不到的地方汲取养分。", value: "A" },
+                    { text: "回顾我们过去的成功案例，看看能否复刻或升级。", value: "B" }
+                ]
+            },
+            {
+                question: "面对一篇需要多轮修改的稿子，你的心态是：",
+                options: [
+                    { text: "追求极致！哪怕一个词、一个标点，也要改到最完美为止。", value: "B" },
+                    { text: "更注重整体脉络与节奏，如果大逻辑没问题，细节可以稍微让步。", value: "B" },
+                    { text: "特别在意读者的感受和反馈，会为了'共情'而调整表达方式。", value: "C" },
+                    { text: "高效推进，在有限时间内达到最佳标准，不纠结。", value: "D" }
+                ]
+            },
+            {
+                question: "在团队合作中，你最常扮演的角色是：",
+                options: [
+                    { text: "那个提出新奇点子，打破常规的人。", value: "A" },
+                    { text: "那个梳理混乱思路，搭建清晰框架的人。", value: "B" },
+                    { text: "那个关心大家情绪，促进团队和谐的人。", value: "C" },
+                    { text: "那个推动进程，确保任务按时交付的人。", value: "D" }
+                ]
+            },
+            {
+                question: "你最喜欢的创意内容形式是：",
+                options: [
+                    { text: "条理清晰、信息密度高的深度图文或信息图。", value: "B" },
+                    { text: "冲击力强、具有高级感的摄影或视觉设计。", value: "A" },
+                    { text: "能讲一个好故事、引发情感波动的视频或文案。", value: "C" },
+                    { text: "互动性强、能让用户玩起来的H5或线上线下活动。", value: "D" }
+                ]
+            },
+            {
+                question: "遇到一个从未接触过的拍摄/剪辑/排版软件，你会：",
+                options: [
+                    { text: "兴奋！立刻搜索教程，沉迷于研究它的所有高级功能。", value: "A" },
+                    { text: "淡定。只学习完成当前任务必需的功能，够用就好。", value: "B" },
+                    { text: "有点头大，但会找熟练的朋友带一带，边问边学。", value: "C" },
+                    { text: "先看看有没有更熟悉的工具可以替代，避免学习新东西。", value: "D" }
+                ]
+            },
+            {
+                question: "在活动筹备最紧张的阶段，你的能量来源是：",
+                options: [
+                    { text: "和大家一起热火朝天工作的氛围。", value: "C" },
+                    { text: "自己安静独处、专注解决一个难题的时刻。", value: "B" },
+                    { text: "来自同伴的肯定和'需要你'的感觉。", value: "C" },
+                    { text: "看到项目按计划一步步向目标迈进。", value: "D" }
+                ]
+            },
+            {
+                question: "你觉得一个融媒体作品最重要的部分是：",
+                options: [
+                    { text: "核心观点与思想深度。", value: "A" },
+                    { text: "视觉呈现与审美体验。", value: "A" },
+                    { text: "传播数据和受众反馈。", value: "B" },
+                    { text: "制作过程的流畅与团队协作的愉悦。", value: "C" }
+                ]
+            },
+            {
+                question: "你如何处理负面评价或突发舆情？",
+                options: [
+                    { text: "冷静分析，区分情绪与事实，迅速制定回应策略。", value: "B" },
+                    { text: "感同身受，优先安抚相关同学的情绪，再想解决办法。", value: "C" },
+                    { text: "立即追溯问题根源，检查是哪个环节出了疏漏。", value: "B" },
+                    { text: "将其视为一个与受众沟通、展现态度的特殊机会。", value: "A" }
+                ]
+            },
+            {
+                question: "你如何定义自己在团队中的'高光时刻'？",
+                options: [
+                    { text: "我的创意被大家齐声赞叹，并最终完美实现。", value: "A" },
+                    { text: "我解决了一个困扰大家很久的技术或流程难题。", value: "B" },
+                    { text: "我成功促成了两个部门的合作，或安抚了伙伴的情绪。", value: "C" },
+                    { text: "在我负责的部分，从没出过差错，永远可靠。", value: "D" }
+                ]
+            },
+            {
+                question: "如果融媒体中心是一个乐队，你觉得自己是：",
+                options: [
+                    { text: "主唱/主音吉他：负责闪耀的旋律和吸引目光的部分。", value: "A" },
+                    { text: "贝斯手/节奏吉他：提供稳定的基底和节奏，不可或缺。", value: "B" },
+                    { text: "键盘/采样：丰富音乐的层次和色彩，增添独特氛围。", value: "C" },
+                    { text: "鼓手：掌控全场的节奏与推进，驱动歌曲前进。", value: "D" }
+                ]
+            }
+        ];
+
+        // 结果数据
+        const results = {
+            "A": {
+                title: "创意先锋 · 开拓者",
+                subtitle: "你是团队的灵感源泉和趋势感知器",
+                description: "你是团队的灵感源泉和趋势感知器。永远在探索新边界，追求创新与独特性，渴望用作品表达深刻内涵或惊艳视觉。有时可能天马行空，需要'执行者'伙伴帮你落地。",
+                position: "核心创意输出、选题破局、视觉/内容风格定义。",
+                quote: "\"我们试试这个全新的玩法吧！\"",
+                message: "愿你的创意永远如繁星闪烁，照亮前行的路。毕业不是结束，而是新征程的开始！",
+                icon: "fas fa-lightbulb"
+            },
+            "B": {
+                title: "逻辑引擎 · 架构师",
+                subtitle: "你是团队的理性大脑和系统构建者",
+                description: "你是团队的理性大脑和系统构建者。善于分析、规划，能将混沌的想法梳理成可执行的蓝图。追求效率、秩序与最优解，是项目不偏离轨道的保证。有时可能过于注重流程而显得保守。",
+                position: "项目规划、流程制定、复杂任务拆解、质量管理。",
+                quote: "\"我们来理一下逻辑和步骤。\"",
+                message: "愿你的逻辑思维如导航仪，在人生新阶段指引清晰方向。毕业快乐，未来可期！",
+                icon: "fas fa-sitemap"
+            },
+            "C": {
+                title: "共情纽带 · 凝聚者",
+                subtitle: "你是团队的情感雷达和氛围担当",
+                description: "你是团队的情感雷达和氛围担当。能敏锐感知他人需求与团队情绪，擅长沟通、协调与激励。你关注'人'的价值，是团队凝聚力的核心。有时可能因照顾各方感受而难以果断决策。",
+                position: "团队建设、内外沟通、成员激励、用户共鸣洞察。",
+                quote: "\"大家感觉怎么样？我们需要聊一聊。\"",
+                message: "愿你的温暖如阳光，继续照亮身边每一个人。毕业是新的起点，友谊地久天长！",
+                icon: "fas fa-heart"
+            },
+            "D": {
+                title: "执行悍将 · 终结者",
+                subtitle: "你是团队的推进器和攻坚手",
+                description: "你是团队的推进器和攻坚手。目标导向，行动力强，不惧繁琐。善于将计划变为现实，并能在压力下保持稳定输出，是'靠谱'的代名词。有时可能过于专注任务而忽略灵活性。",
+                position: "任务执行、资源协调、进度攻坚、收尾交付。",
+                quote: "\"交给我，没问题。\"",
+                message: "愿你的行动力如利剑，斩断前路一切荆棘。毕业快乐，愿你在新舞台继续大展宏图！",
+                icon: "fas fa-bolt"
+            }
+        };
+
+        // 全局变量
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let resultType = null;
+
+        // DOM元素
+        const introSection = document.querySelector('.intro-section');
+        const questionSection = document.querySelector('.question-section');
+        const resultSection = document.querySelector('.result-section');
+        const startTestBtn = document.querySelector('.start-test-btn');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const submitBtn = document.querySelector('.submit-btn');
+        const restartBtn = document.querySelector('.restart-btn');
+        const optionsContainer = document.querySelector('.options-container');
+        const questionText = document.querySelector('.question-text');
+        const questionNumber = document.querySelector('.question-number');
+        const progressBar = document.querySelector('.progress');
+        const progressPercent = document.querySelector('.progress-percent');
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 开始测试按钮点击事件
+            startTestBtn.addEventListener('click', startTest);
+
+            // 上一题按钮点击事件
+            prevBtn.addEventListener('click', showPrevQuestion);
+
+            // 下一题按钮点击事件
+            nextBtn.addEventListener('click', showNextQuestion);
+
+            // 提交按钮点击事件
+            submitBtn.addEventListener('click', showResult);
+
+            // 重新测试按钮点击事件
+            restartBtn.addEventListener('click', restartTest);
+
+            // 初始化第一题
+            loadQuestion(currentQuestion);
+        });
+
+        // 开始测试
+        function startTest() {
+            introSection.classList.remove('active');
+            questionSection.classList.add('active');
+            updateProgress();
+        }
+
+        // 加载题目
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionText.textContent = question.question;
+            questionNumber.textContent = index + 1;
+
+            // 清除选项
+            optionsContainer.innerHTML = '';
+
+            // 添加选项
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            question.options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[index] === optionLetters[i]) {
+                    optionElement.classList.add('selected');
+                }
+
+                optionElement.innerHTML = `
+                    <div class="option-letter">${optionLetters[i]}</div>
+                    <div class="option-text">${option.text}</div>
+                `;
+
+                optionElement.addEventListener('click', () => selectOption(optionLetters[i]));
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // 更新按钮状态
+            prevBtn.disabled = index === 0;
+            nextBtn.style.display = index === questions.length - 1 ? 'none' : 'inline-flex';
+            submitBtn.style.display = index === questions.length - 1 ? 'inline-flex' : 'none';
+        }
+
+        // 选择选项
+        function selectOption(optionLetter) {
+            // 移除当前题目的所有选中状态
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+
+            // 为当前选择的选项添加选中状态
+            const selectedOption = document.querySelectorAll('.option')[optionLetter.charCodeAt(0) - 65];
+            selectedOption.classList.add('selected');
+
+            // 保存答案
+            userAnswers[currentQuestion] = optionLetter;
+
+            // 自动进入下一题（如果不是最后一题）
+            if (currentQuestion < questions.length - 1) {
+                setTimeout(showNextQuestion, 300);
+            }
+        }
+
+        // 显示下一题
+        function showNextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                alert('请选择一个答案后再继续！');
+                return;
+            }
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+                updateProgress();
+            }
+        }
+
+        // 显示上一题
+        function showPrevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+                updateProgress();
+            }
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+        }
+
+        // 显示结果
+        function showResult() {
+            if (userAnswers[currentQuestion] === null) {
+                alert('请选择一个答案后再查看结果！');
+                return;
+            }
+
+            // 计算结果
+            const counts = { A: 0, B: 0, C: 0, D: 0 };
+            userAnswers.forEach(answer => {
+                if (answer) counts[answer]++;
+            });
+
+            // 找出最大值
+            let maxCount = 0;
+            for (const type in counts) {
+                if (counts[type] > maxCount) {
+                    maxCount = counts[type];
+                    resultType = type;
+                }
+            }
+
+            // 如果有多个类型数量相同，选择第一个
+            if (maxCount === 0) {
+                resultType = 'A'; // 默认值
+            }
+
+            // 显示结果
+            const result = results[resultType];
+            document.getElementById('role-title').textContent = result.title;
+            document.getElementById('role-subtitle').textContent = result.subtitle;
+            document.getElementById('role-description').textContent = result.description;
+            document.getElementById('role-position').textContent = result.position;
+            document.getElementById('role-quote').textContent = result.quote;
+            document.getElementById('role-message').textContent = result.message;
+
+            // 更新图标
+            const roleImage = document.querySelector('.role-image i');
+            roleImage.className = result.icon;
+
+            // 添加对应的角色类
+            resultSection.className = 'result-section active';
+            resultSection.classList.add(`role-${resultType.toLowerCase()}`);
+
+            // 切换显示
+            questionSection.classList.remove('active');
+            resultSection.classList.add('active');
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 重新测试
+        function restartTest() {
+            // 重置数据
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            resultType = null;
+
+            // 重置界面
+            resultSection.classList.remove('active');
+            resultSection.classList.remove('role-a', 'role-b', 'role-c', 'role-d');
+            introSection.classList.add('active');
+
+            // 重新加载第一题
+            loadQuestion(currentQuestion);
+            updateProgress();
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 添加分享功能（模拟）
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('分享功能已复制到剪贴板！快去分享给你的融媒体小伙伴吧~');
+            });
+        });
+    </script>
+</body>
+</html>
